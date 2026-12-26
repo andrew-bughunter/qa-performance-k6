@@ -1,0 +1,27 @@
+name: Pruebas de Rendimiento k6 (CI)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # Permite ejecutar el pipeline manualmente con un botón en GitHub
+
+jobs:
+  k6_load_test:
+    name: Ejecutar Suite k6
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Ejecutar Smoke Test (01_smoke_y_load_test.js)
+        uses: grafana/k6-action@v0.3.1
+        with:
+          filename: 01_smoke_y_load_test.js
+
+      - name: 3. Ejecutar Stress Test y Thresholds (02_stress_y_thresholds.js)
+        uses: grafana/k6-action@v0.3.1
+        with:
+          filename: 02_stress_y_thresholds.js
